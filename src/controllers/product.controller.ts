@@ -62,13 +62,17 @@ const productController = async(req:IncomingMessage,res:ServerResponse)=>{
     const products = productService(); // [{}, {}]
     products.push(newProduct); // [{}, {} {new product}]
     createProduct(products);
-
-    
-    
-
      res.writeHead(201,{"content-type" : "application/json"}); //201 is created CURD number
     res.end(JSON.stringify({
         message:"product retrive succesfully",
+        data: newProduct,
+   }),
+    );
+  }else if(method=="PUT" && id !== null){
+
+         res.writeHead(201,{"content-type" : "application/json"}); //201 is created CURD number
+    res.end(JSON.stringify({
+        message:"product update succesfully",
         data: newProduct,
    }),
     );
