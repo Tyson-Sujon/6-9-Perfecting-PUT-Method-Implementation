@@ -69,11 +69,16 @@ const productController = async(req:IncomingMessage,res:ServerResponse)=>{
    }),
     );
   }else if(method=="PUT" && id !== null){
+      const body = await bodyParser(req);
+      const products = productService(); // [{}, {}]
+      const index=products.findIndex((p: Iproduct) => p.id === id);
+      console.log(index);
+      
 
          res.writeHead(201,{"content-type" : "application/json"}); //201 is created CURD number
     res.end(JSON.stringify({
-        message:"product update succesfully",
-        data: newProduct,
+        message:"product updated succesfully",
+        // data: newProduct,
    }),
     );
   }
